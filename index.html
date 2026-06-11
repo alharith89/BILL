@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alharith Phone - Invoice & Quotation</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top"><img src="logo.jpeg"><div><h1>الحارث Phone</h1><p>نظام الفواتير وعروض الأسعار</p></div></header>
+<main class="wrap">
+<section class="panel no-print">
+<h2>إنشاء مستند</h2>
+<div class="grid">
+<label>نوع المستند<select id="docType"><option>فاتورة / INVOICE</option><option>عرض سعر / QUOTATION</option></select></label>
+<label>رقم المستند<input id="docNo" value="INV-1001"></label>
+<label>التاريخ<input id="date" type="date"></label>
+<label>اسم العميل<input id="customer" placeholder="اسم العميل"></label>
+<label>الهاتف<input id="phone" placeholder="رقم الهاتف"></label>
+<label>طريقة الدفع<input id="payType" placeholder="كاش / تحويل / آجل"></label>
+<label>مدة الضمان<input id="warranty" placeholder="مثال: 3 أشهر"></label>
+<label>الضريبة %<input id="tax" type="number" value="0"></label>
+<label class="wide">تفاصيل الضمان<textarea id="warrantyDetails" rows="3" placeholder="اكتب تفاصيل الضمان هنا">ضمان تشغيلي على المنتج ضد الأعطال المصنعية وسوء الأداء الناتج عن الاستخدام الطبيعي، ولا يشمل سوء الاستخدام أو الكسر أو التلف الخارجي.</textarea></label>
+</div>
+<h3>البنود</h3>
+<table class="edit"><thead><tr><th>السلعة</th><th>بلد المنشأ</th><th>الكمية</th><th>السعر</th><th>السيريال</th><th>تاريخ التسليم</th><th></th></tr></thead><tbody id="items"></tbody></table>
+<button onclick="addRow()">+ إضافة بند</button>
+<button onclick="saveDoc()">حفظ</button>
+<button onclick="window.print()">طباعة / PDF</button>
+<button onclick="newDoc()">جديد</button>
+<h3>الأرشيف</h3><div id="archive"></div>
+</section>
+<section class="paper" id="paper">
+<div class="paper-head">
+<div class="side"><b>C.R. No.: 1304057</b><br><b>GSM: 90948886</b><br><b>W. Liwa, S. of Oman</b></div>
+<div class="brand"><img src="logo.jpeg"><h2>مشاريع الحارث الوطنية</h2><h3>MASHARIE ALHARITH ALWATANIA</h3><p>بيع وتصليح الهواتف النقالة والحاسب الآلي<br>SALE & MAINTENANCE OF MOBILE PHONES & COMPUTER</p><b id="paperType">CASH INVOICE</b></div>
+<div class="side ar"><b>س.ت: 1304057</b><br><b>نقال: 90948886</b><br><b>ولاية لوى، سلطنة عمان</b></div>
+</div>
+<div class="no-line">NO. <span id="pDocNo"></span></div>
+<table class="doc"><tbody>
+<tr><th>رقم الاتفاقية<br>Agreement No</th><td id="pNo"></td><th>تاريخ الاتفاقية<br>Date of agreement</th><td id="pDate"></td></tr>
+<tr><th>اسم المستهلك<br>Consumer Name</th><td id="pCustomer"></td><th>هاتف المستهلك<br>Tel. No</th><td id="pPhone"></td></tr>
+</tbody></table>
+<h3 class="bar">بيانات السلعة Commodity Data</h3>
+<table class="doc"><thead><tr><th>م</th><th>تفاصيل السلعة<br>Item Details</th><th>بلد المنشأ</th><th>عدد الوحدات</th><th>سعر الوحدة</th><th>الرقم التسلسلي</th><th>تاريخ التسليم</th><th>الإجمالي</th></tr></thead><tbody id="pItems"></tbody><tfoot><tr><th colspan="6">مقدار الضريبة Tax Amount</th><td colspan="2" id="pTax"></td></tr><tr><th colspan="6">إجمالي سعر البيع Total Selling Price</th><td colspan="2" id="pTotal"></td></tr></tfoot></table>
+<h3 class="bar">ضمانات ما بعد البيع</h3>
+<table class="doc"><tr><th>النوع<br>Type</th><td id="pPay"></td><th>المدة<br>Duration</th><td id="pWarranty"></td><th>تفاصيل الضمان<br>Details of Warranty</th><td id="pWarrantyDetails"></td></tr></table>
+<div class="signs"><div>توقيع وختم المزود<br><img src="signature_blue.png"></div><div>توقيع المستهلك<br><span class="line"></span></div></div>
+<ol class="terms"><li>لا تخل أحكام الضمانات القانونية بحقوق المستهلك.</li><li>للمستهلك الحق في إعادة السلعة أو استبدالها إذا كانت معيبة حسب القانون.</li><li>يجب كتابة بيانات الدفع والتقسيط إن وجدت.</li></ol>
+<div class="note">Note: If the two parties wish to include additional clauses, they must not conflict with consumer rights legislation.</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>
